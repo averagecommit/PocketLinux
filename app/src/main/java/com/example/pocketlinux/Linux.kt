@@ -3,6 +3,7 @@ package com.example.pocketlinux
 import android.content.Context
 import java.io.File
 import java.net.URL
+import java.security.SecureRandom
 
 private const val ROOTFS_URL =
     "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
@@ -72,6 +73,17 @@ class Linux(private val context: Context) {
         pb.environment()["LD_LIBRARY_PATH"] = libDir
         return pb.start().also { it.outputStream.close() }
     }
+    val password: String
+        get() {
+            val prefs = context.getSharedPreferences("desktop", Context.MODE_PRIVATE)
+            prefs.getString("password", null)?.let { return it }
+
+            val chars = "abcdefghjkmnpqrstuvwxyz23456789" // no look-alikes
+            val random = SecureRandom()
+            val new = (1..8).map { chars[random.nextInt(chars.length)] }.joinToString("")
+            prefs.edit().putString("password", new).commit()
+            return new
+        }
 
     fun run(command: String, onLine: (String) -> Unit): Int {
         val p = start(command)
@@ -81,8 +93,10 @@ class Linux(private val context: Context) {
 
     fun installDesktop(log: (String) -> Unit) {
         val code = run(
-            "apt update && apt install -y xfce4 xfce4-terminal " +
-                    "tigervnc-standalone-server tigervnc-tools dbus-x11", log
+            "echo 'APT::Sandbox::User \"root\";' > /etc/apt/apt.conf.d/99proot && " +
+                    "apt update && apt install -y --no-install-recommends " +
+                    "xfce4 xfce4-terminal tigervnc-standalone-server tigervnc-tools " +
+                    "dbus-x11 novnc websockify", log
         )
         log("Desktop install finished, exit=$code")
     }
@@ -91,12 +105,14 @@ class Linux(private val context: Context) {
         if (desktop?.isAlive == true) return
         val p = start(
             "rm -rf /tmp/.X1-lock /tmp/.X11-unix/X1; " +
-                    "echo linux123 | vncpasswd -f > /root/.vncpass; " +
+                    "echo $password | vncpasswd -f > /root/.vncpass; " +
                     "Xtigervnc :1 -localhost -rfbport 5901 -geometry 1280x720 " +
                     "-rfbauth /root/.vncpass & sleep 3; " +
+                    "websockify --web /usr/share/novnc 127.0.0.1:6080 127.0.0.1:5901 & " +
                     "DISPLAY=:1 dbus-launch --exit-with-session startxfce4"
         )
         desktop = p
+        log("VNC password: $password")
         Thread { p.inputStream.bufferedReader().forEachLine(log) }.start()
     }
 

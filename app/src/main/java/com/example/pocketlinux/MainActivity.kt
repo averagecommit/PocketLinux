@@ -62,12 +62,29 @@ class MainActivity : ComponentActivity() {
                                 stopService(android.content.Intent(this@MainActivity, DesktopService::class.java))
                             }) { Text("Stop") }
                         }
+                        Button(enabled = !busy, onClick = {
+                            scope.launch { work { linux.installDesktop(log) } }
+                        }) { Text("Install desktop") }
                         OutlinedTextField(
                             value = command,
                             onValueChange = { command = it },
                             label = { Text("Command") },
                             modifier = Modifier.fillMaxWidth()
                         )
+                        Button(onClick = {
+                            val intent = android.content.Intent(this@MainActivity, DesktopActivity::class.java)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            val screen = getSystemService(android.hardware.display.DisplayManager::class.java)
+                                .getDisplays(android.hardware.display.DisplayManager.DISPLAY_CATEGORY_PRESENTATION)
+                                .firstOrNull()
+                            try {
+                                val options = android.app.ActivityOptions.makeBasic()
+                                screen?.let { options.launchDisplayId = it.displayId }
+                                startActivity(intent, options.toBundle())
+                            } catch (e: Exception) {
+                                startActivity(intent)
+                            }
+                        }) { Text("Open desktop") }
                         Button(
                             enabled = !busy && command.isNotBlank(),
                             onClick = {
