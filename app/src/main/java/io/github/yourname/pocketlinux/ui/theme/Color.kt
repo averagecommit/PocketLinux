@@ -1,4 +1,4 @@
-package com.example.pocketlinux.ui.theme
+package io.github.yourname.pocketlinux.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

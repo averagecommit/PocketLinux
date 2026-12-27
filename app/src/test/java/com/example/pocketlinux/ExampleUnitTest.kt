@@ -1,4 +1,4 @@
-package com.example.pocketlinux
+package io.github.yourname.pocketlinux
 
 import org.junit.Test
 

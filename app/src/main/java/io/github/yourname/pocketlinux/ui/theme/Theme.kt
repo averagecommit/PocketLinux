@@ -1,4 +1,4 @@
-package com.example.pocketlinux.ui.theme
+package io.github.yourname.pocketlinux.ui.theme
 
 import android.app.Activity
 import android.os.Build

@@ -1,4 +1,4 @@
-package com.example.pocketlinux
+package io.github.yourname.pocketlinux
 
 import android.os.Bundle
 import android.view.WindowManager

@@ -1,4 +1,4 @@
-package com.example.pocketlinux
+package io.github.yourname.pocketlinux
 
 import android.app.*
 import android.content.Intent
