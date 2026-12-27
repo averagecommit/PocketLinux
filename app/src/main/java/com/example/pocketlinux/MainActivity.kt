@@ -19,6 +19,9 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val linux = Linux(applicationContext)
 
@@ -52,12 +55,12 @@ class MainActivity : ComponentActivity() {
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(enabled = !busy, onClick = {
-                                scope.launch { work { linux.installDesktop(log) } }
-                            }) { Text("Install desktop") }
-                            Button(enabled = !busy, onClick = {
-                                scope.launch { work { linux.startDesktop(log) } }
+                                DesktopService.log = log
+                                startForegroundService(android.content.Intent(this@MainActivity, DesktopService::class.java))
                             }) { Text("Start") }
-                            Button(onClick = { linux.stopDesktop() }) { Text("Stop") }
+                            Button(onClick = {
+                                stopService(android.content.Intent(this@MainActivity, DesktopService::class.java))
+                            }) { Text("Stop") }
                         }
                         OutlinedTextField(
                             value = command,
