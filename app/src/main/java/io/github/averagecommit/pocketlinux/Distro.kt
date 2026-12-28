@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux // change to your package name
+package io.github.averagecommit.pocketlinux
 
 import android.app.Activity
 import android.content.Intent

@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux.ui.theme
+package io.github.averagecommit.pocketlinux.ui.theme
 
 import android.app.Activity
 import android.os.Build

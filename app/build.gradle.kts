@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "io.github.yourname.pocketlinux"
+    namespace = "io.github.averagecommit.pocketlinux"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "io.github.yourname.pocketlinux"
+        applicationId = "io.github.averagecommit.pocketlinux"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

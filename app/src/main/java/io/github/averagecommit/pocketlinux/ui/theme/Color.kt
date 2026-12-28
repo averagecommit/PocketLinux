@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux.ui.theme
+package io.github.averagecommit.pocketlinux.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

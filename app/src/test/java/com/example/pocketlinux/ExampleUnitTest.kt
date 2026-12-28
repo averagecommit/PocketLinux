@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux
+package io.github.averagecommit.pocketlinux
 
 import org.junit.Test
 

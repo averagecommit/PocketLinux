@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux
+package io.github.averagecommit.pocketlinux
 
 import android.app.ActivityOptions
 import android.content.Intent

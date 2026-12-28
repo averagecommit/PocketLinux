@@ -10,7 +10,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-PACKAGE = "io.github.yourname.pocketlinux"  # change to your package name
+PACKAGE = "io.github.averagecommit.pocketlinux"
 PORT = 6080
 URL = f"http://127.0.0.1:{PORT}/vnc.html?autoconnect=1&reconnect=1&resize=remote"
 SYSTEM = platform.system()

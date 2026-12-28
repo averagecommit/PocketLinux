@@ -1,4 +1,4 @@
-package io.github.yourname.pocketlinux // change to your package name
+package io.github.averagecommit.pocketlinux
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

@@ -6,7 +6,7 @@ ADB="adb -s $SERIAL"
 $ADB get-state >/dev/null 2>&1 || { echo "Phone $SERIAL not found. Check USB."; exit 1; }
 
 # open the app on the phone
-$ADB shell am start -n io.github.yourname.pocketlinux/.MainActivity >/dev/null
+$ADB shell am start -n io.github.averagecommit.pocketlinux/.MainActivity >/dev/null
 $ADB forward tcp:$PORT tcp:$PORT >/dev/null
 
 echo "Tap Start on the phone if the desktop isn't running..."
