@@ -1,3 +1,4 @@
+<p align="center"><img src="docs/logo_withtext.png" width="360" alt="PocketLinux"></p>
 # PocketLinux
 Run an Ubuntu XFCE desktop on an Android phone. No root needed.
 
