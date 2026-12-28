@@ -6,12 +6,12 @@
   <title>PocketLinux — Plug &amp; play Linux on Android, one-tap setup</title>
   <meta
     name="description"
-    content="Plug and play Linux desktop and terminal on Android with one-tap setup and no root. Ubuntu and Debian now; more distros, Windows, and macOS coming soon."
+    content="Plug and play Linux desktop and terminal on Android with one-tap setup and no root. Ubuntu 24.04 and Debian 13 now; more distros, Windows, and macOS coming soon."
   />
   <meta property="og:title" content="PocketLinux" />
   <meta
     property="og:description"
-    content="One-tap, plug-and-play Linux desktop and terminal on Android, no root. Ubuntu and Debian now; more distros, Windows and macOS coming soon."
+    content="One-tap, plug-and-play Linux desktop and terminal on Android, no root. Ubuntu 24.04 and Debian 13 now; more distros, Windows and macOS coming soon."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -103,7 +103,7 @@
           <h1>One tap to a full Linux desktop.</h1>
           <p class="hero-sub">
             Skip the manual scripts, VNC config, and root hacks. Install PocketLinux on Android,
-            tap once to launch Ubuntu or Debian, and get a ready-to-use desktop and terminal.
+            tap <strong>Set up Linux</strong>, and launch an XFCE desktop or terminal on Ubuntu 24.04 or Debian 13.
           </p>
           <div class="hero-actions">
             <a
@@ -128,117 +128,34 @@
             </a>
           </div>
           <p class="hero-note">
-            Ubuntu &amp; Debian available now &middot; More distros, Windows, and macOS coming soon.
+            Ubuntu 24.04 &amp; Debian 13 available now &middot; More distros, Windows, and macOS coming soon.
           </p>
         </div>
 
-        <!-- Interactive One-Tap Phone Preview -->
+        <!-- Real App Screenshots -->
         <div class="hero-visual">
-          <div class="phone-frame" role="region" aria-label="PocketLinux one-tap interactive preview">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-toolbar">
-              <div class="segmented" role="tablist" aria-label="Preview mode">
-                <button
-                  type="button"
-                  class="seg-btn is-active"
-                  data-mode="setup"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  1-Tap
-                </button>
-                <button
-                  type="button"
-                  class="seg-btn"
-                  data-mode="desktop"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Desktop
-                </button>
-                <button
-                  type="button"
-                  class="seg-btn"
-                  data-mode="terminal"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Terminal
-                </button>
+          <div class="screens-pair">
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <img
+                  src="screen-setup.png"
+                  alt="PocketLinux app showing Ubuntu 24.04 and Debian 13 selection with Set up Linux button"
+                  loading="eager"
+                />
               </div>
-              <div class="distro-pills" aria-label="Distro preview">
-                <button type="button" class="distro-pill is-active" data-distro="ubuntu">
-                  Ubuntu
-                </button>
-                <button type="button" class="distro-pill" data-distro="debian">
-                  Debian
-                </button>
+              <figcaption>1. Tap <strong>Set up Linux</strong></figcaption>
+            </figure>
+
+            <figure class="screen-card">
+              <div class="screen-frame">
+                <img
+                  src="screen-running.jpg"
+                  alt="PocketLinux app running Debian 13 XFCE with Open desktop, Stop, and Terminal buttons"
+                  loading="eager"
+                />
               </div>
-            </div>
-
-            <div class="phone-screen">
-              <!-- One-Tap Setup View -->
-              <div class="view-pane is-active" id="view-setup">
-                <div class="launcher-pane">
-                  <div class="launcher-top">
-                    <span class="launcher-eyebrow">Plug &amp; Play Launcher</span>
-                    <strong class="launcher-title" id="launcher-distro-title">Ubuntu 24.04 LTS</strong>
-                    <span class="launcher-meta">Rootless &middot; Desktop + Terminal</span>
-                  </div>
-
-                  <button type="button" class="one-tap-btn" id="one-tap-btn">
-                    <span class="one-tap-ring" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2v10" />
-                        <path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
-                      </svg>
-                    </span>
-                    <span class="one-tap-label" id="one-tap-label">Tap to Launch Linux</span>
-                    <span class="one-tap-sub" id="one-tap-sub">No setup scripts required</span>
-                  </button>
-
-                  <div class="launcher-checks">
-                    <span>&#10003; No root</span>
-                    <span>&#10003; Auto display</span>
-                    <span>&#10003; Ready shell</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Desktop View -->
-              <div class="view-pane" id="view-desktop">
-                <div class="desktop-bg">
-                  <div class="desktop-topbar">
-                    <span class="desktop-distro-label" id="desktop-distro-label">Ubuntu</span>
-                    <span class="desktop-clock">19:00</span>
-                  </div>
-                  <div class="desktop-window">
-                    <div class="window-titlebar">
-                      <div class="window-dots" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                      </div>
-                      <span class="window-title">bash — pocketlinux</span>
-                    </div>
-                    <div class="window-body">
-                      <code>$ uname -a</code>
-                      <code class="muted">Linux pocketlinux aarch64 GNU/Linux</code>
-                      <code>$ sudo apt update</code>
-                      <code class="accent">All packages are up to date.</code>
-                    </div>
-                  </div>
-                  <div class="desktop-dock" aria-hidden="true">
-                    <span class="dock-item" title="Terminal">&gt;_</span>
-                    <span class="dock-item" title="Files">&#9638;</span>
-                    <span class="dock-item" title="Browser">&#9675;</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Terminal View -->
-              <div class="view-pane" id="view-terminal">
-                <pre class="term-output" id="term-output" aria-live="polite"></pre>
-              </div>
-            </div>
+              <figcaption>2. Open desktop or terminal</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -259,13 +176,13 @@
           </div>
           <div class="step">
             <span class="step-num">02</span>
-            <h3>Pick Ubuntu or Debian</h3>
-            <p>Choose your distribution inside PocketLinux. Everything is provisioned automatically.</p>
+            <h3>Tap &ldquo;Set up Linux&rdquo;</h3>
+            <p>Pick Ubuntu 24.04 or Debian 13 and tap once—everything is provisioned automatically.</p>
           </div>
           <div class="step">
             <span class="step-num">03</span>
-            <h3>Tap once to launch</h3>
-            <p>Hit the plug-and-play button to jump straight into a graphical desktop or terminal.</p>
+            <h3>Open desktop or terminal</h3>
+            <p>Tap <strong>Open desktop</strong> for the full XFCE environment or <strong>Terminal</strong> for a shell.</p>
           </div>
         </div>
       </div>
@@ -298,8 +215,8 @@
                 <path d="M12 17v4" />
               </svg>
             </div>
-            <h3>Desktop &amp; terminal</h3>
-            <p>Use a crisp command-line shell on the go, or open a full Linux desktop with GUI apps.</p>
+            <h3>XFCE desktop &amp; terminal</h3>
+            <p>Switch cleanly between a full XFCE graphical desktop and a fast terminal whenever you need.</p>
           </article>
 
           <article class="card">
@@ -325,8 +242,8 @@
         <div class="roadmap-list">
           <div class="roadmap-item">
             <div>
-              <h3>Android &mdash; Ubuntu &amp; Debian</h3>
-              <p>One-tap, rootless Linux desktop and terminal experience.</p>
+              <h3>Android &mdash; Ubuntu 24.04 &amp; Debian 13</h3>
+              <p>One-tap, rootless XFCE desktop and terminal experience.</p>
             </div>
             <span class="status status-live">Available now</span>
           </div>
@@ -359,7 +276,7 @@
         <div class="faq-list">
           <details open>
             <summary>Do I need to configure anything manually?</summary>
-            <p>No. PocketLinux is designed around plug-and-play, one-tap setup—choose a distro and tap to launch.</p>
+            <p>No. PocketLinux is designed around plug-and-play, one-tap setup—choose a distro and tap <strong>Set up Linux</strong>.</p>
           </details>
           <details>
             <summary>Does PocketLinux require root access?</summary>
@@ -367,7 +284,7 @@
           </details>
           <details>
             <summary>Which distros and platforms are supported?</summary>
-            <p>Ubuntu and Debian on Android are available now. More Linux distros, Windows, and macOS support are coming soon.</p>
+            <p>Ubuntu 24.04 and Debian 13 on Android are available now. More Linux distros, Windows, and macOS support are coming soon.</p>
           </details>
           <details>
             <summary>Where can I download releases or contribute?</summary>
@@ -395,6 +312,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
