@@ -2,7 +2,7 @@
 
 ## 1. Plug & Play / Laptop Client
 - [x] Bundle or auto-download `adb` (Android Platform Tools) inside `pocketlinux_client.py` / Windows `.exe` / macOS `.app` so users don't have to install it manually
-- [ ] Wireless Laptop Mode (ADB over Wi-Fi / LAN in addition to USB)
+- [x] Wireless Laptop Mode (ADB over Wi-Fi / LAN in addition to USB)
 - [ ] Auto-connect & seamless window resize polish on laptop/monitor
 
 ## 2. Core Desktop Experience

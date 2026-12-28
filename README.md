@@ -27,22 +27,26 @@ Modern phones are fast, and Linux is lightweight. PocketLinux lets you carry you
 Plug your phone into an external monitor (with keyboard and mouse) and start the desktop.
 *(Direct monitor output is currently experimental and depends on device video-out support.)*
 
-### Laptop mode (USB client)
+### Laptop mode (USB & Wi-Fi client)
 Enable USB debugging on your phone. The client automatically downloads `adb` (Android Platform Tools) on first run if it isn't already installed.
 
 **GUI client (Windows, macOS, Linux):**
 ```bash
 python3 client/pocketlinux_client.py
 ```
-Click **Connect**—it forwards port `6080` over USB and opens your phone's desktop in a clean window.
+- **USB:** Plug in your phone and click **Connect**.
+- **Wi-Fi (same network):**
+  - *One-click:* Plug in via USB once, click **Enable Wi-Fi** (fills in your phone's IP), unplug, and click **Connect**.
+  - *No cable (Android 11+):* Turn on **Developer options → Wireless debugging**, pair once (`adb pair <ip>:<pair-port>` if needed), enter the `IP:port` shown on the phone into the **Wi-Fi** field, and click **Connect**.
 
 <details>
 <summary>Full script (<code>client/pocketlinux_client.py</code>)</summary>
 
 ```python
-"""PocketLinux desktop client: shows the phone's Linux desktop over USB."""
+"""PocketLinux desktop client: shows the phone's Linux desktop over USB or Wi-Fi."""
 import os
 import platform
+import re
 import shutil
 import stat
 import subprocess
@@ -148,6 +152,51 @@ def devices(path):
     return [line.split() for line in lines if line.strip()]
 
 
+def normalize_wifi_target(raw):
+    target = raw.strip()
+    if not target:
+        return ""
+    return target if ":" in target else f"{target}:5555"
+
+
+def pick_usb_device(path, status):
+    found = devices(path)
+    ready = [d[0] for d in found if d[1] == "device" and not d[0].startswith("emulator") and ":" not in d[0]]
+    if not ready:
+        if any(d[1] == "unauthorized" for d in found):
+            status("Tap 'Allow USB debugging' on the phone, then retry.")
+            return None
+        status("No USB phone found. Plug it in or enter a Wi-Fi IP:port.")
+        return None
+    if len(ready) > 1:
+        status("More than one USB device. Keep only your phone connected.")
+        return None
+    return ready[0]
+
+
+def enable_wifi(status, set_wifi_target):
+    path = ensure_adb(status)
+    if not path:
+        return status("adb not found. Install Android Platform Tools.")
+
+    serial = pick_usb_device(path, status)
+    if not serial:
+        return
+
+    res = adb(path, "-s", serial, "tcpip", "5555")
+    if res.returncode != 0:
+        return status(f"Could not enable Wi-Fi ADB: {res.stderr.strip()}")
+
+    out = adb(path, "-s", serial, "shell", "ip", "-f", "inet", "addr", "show", "wlan0").stdout
+    match = re.search(r"inet\s+(\d+\.\d+\.\d+\.\d+)", out)
+    if not match:
+        return status("Wi-Fi ADB enabled on port 5555. Enter your phone's IP and click Connect.")
+
+    target = f"{match.group(1)}:5555"
+    set_wifi_target(target)
+    status(f"Wi-Fi ready ({target}). Unplug USB and click Connect.")
+
+
 def desktop_is_up():
     # adb accepts connections even if the phone isn't listening, so ask for a page
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -177,25 +226,28 @@ def open_window():
     webbrowser.open(URL)
 
 
-def connect(status):
+def connect(status, wifi_raw=""):
     path = ensure_adb(status)
     if not path:
         return status("adb not found. Install Android Platform Tools.")
 
-    found = devices(path)
-    ready = [d[0] for d in found if d[1] == "device" and not d[0].startswith("emulator")]
-    if not ready:
-        if any(d[1] == "unauthorized" for d in found):
-            return status("Tap 'Allow USB debugging' on the phone, then retry.")
-        return status("No phone found. Plug it in and enable USB debugging.")
-    if len(ready) > 1:
-        return status("More than one device. Keep only your phone connected.")
+    target = normalize_wifi_target(wifi_raw)
+    if target:
+        status(f"Connecting over Wi-Fi ({target})...")
+        res = adb(path, "connect", target)
+        msg = (res.stdout + res.stderr).strip()
+        if res.returncode != 0 or ("connected to" not in msg.lower() and "already connected" not in msg.lower()):
+            return status(msg or f"Could not connect to {target}.")
+        serial = target
+    else:
+        serial = pick_usb_device(path, status)
+        if not serial:
+            return
 
-    serial = ready[0]
     adb(path, "-s", serial, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
     result = adb(path, "-s", serial, "forward", f"tcp:{PORT}", f"tcp:{PORT}")
     if result.returncode != 0:
-        return status(f"USB forward failed: {result.stderr.strip()}")
+        return status(f"Port forward failed: {result.stderr.strip()}")
 
     status("Tap 'Launch Linux' on the phone. Waiting...")
     for _ in range(60):
@@ -209,37 +261,60 @@ def connect(status):
 def main():
     root = tk.Tk()
     root.title("PocketLinux")
-    root.geometry("420x220")
+    root.geometry("440x270")
     root.configure(bg="#121212")
-    latest = {"text": "Connect your phone with a USB cable."}
+    latest = {"text": "Plug in USB, or enter your phone's Wi-Fi IP:port."}
+    wifi_var = tk.StringVar()
 
     tk.Label(root, text="PocketLinux", font=("Helvetica", 22, "bold"),
-             bg="#121212", fg="#ffffff").pack(pady=(24, 8))
-    label = tk.Label(root, wraplength=380, bg="#121212", fg="#bbbbbb")
-    label.pack(pady=8)
+             bg="#121212", fg="#ffffff").pack(pady=(20, 6))
+    label = tk.Label(root, wraplength=400, bg="#121212", fg="#bbbbbb")
+    label.pack(pady=(4, 10))
+
+    wifi_row = tk.Frame(root, bg="#121212")
+    wifi_row.pack(pady=4)
+    tk.Label(wifi_row, text="Wi-Fi (optional):", bg="#121212", fg="#9ca3af").pack(side=tk.LEFT, padx=(0, 6))
+    tk.Entry(wifi_row, textvariable=wifi_var, width=22, bg="#1e1e1e", fg="#ffffff",
+             insertbackground="#ffffff", relief=tk.FLAT).pack(side=tk.LEFT, ipady=3)
+
     worker = {"thread": None}
 
     def status(text):
         latest["text"] = text
 
-    def run():
+    def set_wifi_target(val):
+        root.after(0, lambda: wifi_var.set(val))
+
+    def launch_worker(fn):
+        if worker["thread"] and worker["thread"].is_alive():
+            return
+        worker["thread"] = threading.Thread(target=fn, daemon=True)
+        worker["thread"].start()
+
+    def start_connect():
+        status("Connecting...")
+        target = wifi_var.get()
+        launch_worker(lambda: _safe(lambda: connect(status, target)))
+
+    def start_enable_wifi():
+        status("Enabling Wi-Fi ADB over USB...")
+        launch_worker(lambda: _safe(lambda: enable_wifi(status, set_wifi_target)))
+
+    def _safe(fn):
         try:
-            connect(status)
+            fn()
         except Exception as error:
             status(f"Error: {error}")
 
-    def start():
-        if worker["thread"] and worker["thread"].is_alive():
-            return
-        status("Connecting...")
-        worker["thread"] = threading.Thread(target=run, daemon=True)
-        worker["thread"].start()
+    btn_row = tk.Frame(root, bg="#121212")
+    btn_row.pack(pady=14)
+    tk.Button(btn_row, text="Connect", width=14, command=start_connect).pack(side=tk.LEFT, padx=6)
+    tk.Button(btn_row, text="Enable Wi-Fi", width=14, command=start_enable_wifi).pack(side=tk.LEFT, padx=6)
 
     def refresh():  # only the main thread touches the window
         label.config(text=latest["text"])
         root.after(200, refresh)
 
-    tk.Button(root, text="Connect", width=16, command=start).pack(pady=8)
     refresh()
     root.mainloop()
 
