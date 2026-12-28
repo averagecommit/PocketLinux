@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PocketLinux — Plug &amp; play Linux on Android, one-tap setup</title>
+  <title>PocketLinux — Your phone is your portable PC</title>
   <meta
     name="description"
-    content="Plug and play Linux desktop and terminal on Android with one-tap setup and no root. Ubuntu 24.04 and Debian 13 now; more distros, Windows, and macOS coming soon."
+    content="Turn your Android phone into a portable PC. Plug into a monitor or laptop, run a full Ubuntu 24.04 or Debian 13 desktop with no root, unplug, and take your work anywhere."
   />
-  <meta property="og:title" content="PocketLinux" />
+  <meta property="og:title" content="PocketLinux — Your phone is your portable PC" />
   <meta
     property="og:description"
-    content="One-tap, plug-and-play Linux desktop and terminal on Android, no root. Ubuntu 24.04 and Debian 13 now; more distros, Windows and macOS coming soon."
+    content="Plug your phone into a monitor or laptop and work on a full Linux desktop. Unplug and your work stays on your phone. No root required."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -46,8 +46,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#one-tap">One-Tap Setup</a>
-        <a href="#plug-and-play">Plug &amp; Play</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#connect">Connect</a>
+        <a href="#app">The App</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -98,12 +99,13 @@
         <div class="hero-copy">
           <div class="badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            Plug &amp; Play &middot; One-Tap Setup &middot; No Root
+            Portable PC &middot; Monitor or Laptop &middot; No Root
           </div>
-          <h1>One tap to a full Linux desktop.</h1>
+          <h1>Your phone is your PC.</h1>
           <p class="hero-sub">
-            Skip the manual scripts, VNC config, and root hacks. Install PocketLinux on Android,
-            tap <strong>Set up Linux</strong>, and launch an XFCE desktop or terminal on Ubuntu 24.04 or Debian 13.
+            Modern phones are fast, and Linux is lightweight. Plug your Android phone into a
+            monitor or laptop, work on a real desktop with keyboard and mouse, then unplug—your
+            entire computer stays in your pocket.
           </p>
           <div class="hero-actions">
             <a
@@ -112,189 +114,276 @@
               rel="noopener noreferrer"
               class="btn btn-primary"
             >
-              Download &amp; Launch
+              Download Pre-Release
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
             <a
-              href="https://github.com/averagecommit/PocketLinux"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#connect"
               class="btn btn-secondary"
             >
-              View on GitHub
+              How to Connect
             </a>
           </div>
           <p class="hero-note">
-            Ubuntu 24.04 &amp; Debian 13 available now &middot; More distros, Windows, and macOS coming soon.
+            Ubuntu 24.04 &amp; Debian 13 (XFCE) now &middot; More desktops, more distros, Windows &amp; macOS on your phone coming soon.
           </p>
         </div>
 
-        <!-- Real App Screenshots -->
+        <!-- Visual Diagram: Phone -> Monitor / Laptop -->
         <div class="hero-visual">
-          <div class="screens-pair">
-            <figure class="screen-card">
-              <div class="screen-frame">
-                <img
-                  src="screen-setup.png"
-                  alt="PocketLinux app showing Ubuntu 24.04 and Debian 13 selection with Set up Linux button"
-                  loading="eager"
-                />
+          <div class="setup-diagram" role="img" aria-label="Phone connects via USB to an external monitor or a laptop running the PocketLinux client">
+            <div class="node node-phone">
+              <div class="node-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <path d="M11 18h2" />
+                </svg>
               </div>
-              <figcaption>1. Tap <strong>Set up Linux</strong></figcaption>
-            </figure>
+              <strong>Your Android Phone</strong>
+              <span>Holds your OS, files &amp; work</span>
+            </div>
 
-            <figure class="screen-card">
-              <div class="screen-frame">
-                <img
-                  src="screen-running.jpg"
-                  alt="PocketLinux app running Debian 13 XFCE with Open desktop, Stop, and Terminal buttons"
-                  loading="eager"
-                />
+            <div class="diagram-connector" aria-hidden="true">
+              <span class="connector-line"></span>
+              <span class="connector-label">Plug in &amp; start</span>
+              <span class="connector-line"></span>
+            </div>
+
+            <div class="diagram-targets">
+              <div class="node node-target">
+                <div class="node-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8" />
+                    <path d="M12 17v4" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Monitor</strong>
+                  <span>Keyboard &amp; mouse, direct</span>
+                </div>
               </div>
-              <figcaption>2. Open desktop or terminal</figcaption>
-            </figure>
+
+              <div class="node node-target">
+                <div class="node-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M2 20h20" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Laptop</strong>
+                  <span>Via lightweight USB client</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="diagram-caption">
+              Unplug anytime — carry your desktop to the next screen.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- One-Tap Setup -->
-    <section id="one-tap" class="section section-alt">
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Zero-friction, one-tap setup</h2>
-          <p>Built so you spend time using Linux, not configuring it.</p>
+          <h2>Carry one computer everywhere</h2>
+          <p>Stop syncing laptops or living out of cloud tabs. Your phone already has the hardware.</p>
         </div>
         <div class="steps-grid">
           <div class="step">
             <span class="step-num">01</span>
-            <h3>Install the app</h3>
-            <p>Download the latest release on Android. No unlocked bootloader, Magisk, or root needed.</p>
+            <h3>Plug into a screen</h3>
+            <p>Connect your Android phone to an external monitor (with keyboard and mouse) or a laptop over USB.</p>
           </div>
           <div class="step">
             <span class="step-num">02</span>
-            <h3>Tap &ldquo;Set up Linux&rdquo;</h3>
-            <p>Pick Ubuntu 24.04 or Debian 13 and tap once—everything is provisioned automatically.</p>
+            <h3>Start your desktop</h3>
+            <p>One-tap setup prepares Ubuntu 24.04 or Debian 13 with no root required. Launch and work on the big screen.</p>
           </div>
           <div class="step">
             <span class="step-num">03</span>
-            <h3>Open desktop or terminal</h3>
-            <p>Tap <strong>Open desktop</strong> for the full XFCE environment or <strong>Terminal</strong> for a shell.</p>
+            <h3>Unplug and keep going</h3>
+            <p>Everything stays on your phone—apps, files, and workspace. Plug into the next screen and pick up where you left off.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Plug & Play Features -->
-    <section id="plug-and-play" class="section">
+    <!-- Two Ways to Connect -->
+    <section id="connect" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Plug &amp; play by design</h2>
-          <p>A clean, self-contained workstation in your pocket.</p>
+          <h2>Two ways to use your portable PC</h2>
+          <p>PocketLinux is built for real screens—not squinting at a phone display.</p>
         </div>
-        <div class="cards-3">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v10" />
-                <path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
-              </svg>
+        <div class="cards-2">
+          <article class="card card-featured">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                </svg>
+              </div>
+              <span class="tag">Direct</span>
             </div>
-            <h3>Single-button launch</h3>
-            <p>No copy-pasting terminal commands or tweaking display ports—one tap starts your session.</p>
+            <h3>Monitor + Keyboard &amp; Mouse</h3>
+            <p>
+              Simply plug your phone into a monitor and start PocketLinux—your full Linux desktop
+              opens right on the external display. No extra computer needed.
+            </p>
+            <p class="card-footnote">Note: external monitor output is currently experimental and depends on device video-out support.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <path d="M8 21h8" />
-                <path d="M12 17v4" />
-              </svg>
+          <article class="card card-featured">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M2 20h20" />
+                </svg>
+              </div>
+              <span class="tag">USB Client</span>
             </div>
-            <h3>XFCE desktop &amp; terminal</h3>
-            <p>Switch cleanly between a full XFCE graphical desktop and a fast terminal whenever you need.</p>
+            <h3>Any Laptop (Windows, macOS, Linux)</h3>
+            <p>
+              Plug your phone into a laptop with USB debugging enabled and run the lightweight
+              Python client. It forwards the desktop over USB and opens a clean window.
+            </p>
+            <code class="cmd-block">python3 client/pocketlinux_client.py</code>
           </article>
+        </div>
 
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <h3>Safe &amp; rootless</h3>
-            <p>Runs entirely in user space with real <code>apt</code> packages—your Android system stays untouched.</p>
-          </article>
+        <div class="callout-strip">
+          <strong>What about the phone screen?</strong>
+          <span>
+            The built-in phone display is a <strong>fallback</strong> when no monitor or laptop is around—not the main event.
+            The on-phone <strong>Terminal</strong> is included purely for quick convenience.
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- Roadmap / Platform Support -->
-    <section id="roadmap" class="section section-alt">
+    <!-- Real App Screenshots -->
+    <section id="app" class="section section-alt">
+      <div class="container app-grid">
+        <div class="app-copy">
+          <h2>Simple launcher. Real Linux.</h2>
+          <p>
+            No manual root scripts or VNC port tweaking. Pick <strong>Ubuntu 24.04</strong> or
+            <strong>Debian 13</strong>, tap <strong>Set up Linux</strong> once, and PocketLinux
+            handles the environment so you can get straight onto your monitor or laptop.
+          </p>
+          <ul class="clean-list">
+            <li>64-bit ARM Android 8+ &mdash; no root required</li>
+            <li>One-tap <strong>Set up Linux</strong> provisioning</li>
+            <li>Real <code>apt</code> packages &amp; XFCE desktop today</li>
+            <li>On-phone terminal for quick commands when unplugged</li>
+          </ul>
+        </div>
+
+        <div class="screens-pair">
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img
+                src="screen-setup.png"
+                alt="PocketLinux app showing Ubuntu 24.04 and Debian 13 selection with Set up Linux button"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>1. Tap <strong>Set up Linux</strong></figcaption>
+          </figure>
+
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img
+                src="screen-running.jpg"
+                alt="PocketLinux app running Debian 13 XFCE with Open desktop, Stop, and Terminal buttons"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>2. Ready for your screen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Supported platforms &amp; roadmap</h2>
-          <p>Ready on Android today. Expanding to more distributions and desktop OSes.</p>
+          <h2>Roadmap</h2>
+          <p>Starting lightweight with Linux today—building toward every major desktop OS running right from your phone.</p>
         </div>
         <div class="roadmap-list">
           <div class="roadmap-item">
             <div>
-              <h3>Android &mdash; Ubuntu 24.04 &amp; Debian 13</h3>
-              <p>One-tap, rootless XFCE desktop and terminal experience.</p>
+              <h3>Ubuntu 24.04 &amp; Debian 13 (XFCE)</h3>
+              <p>Rootless Linux desktop on Android, monitor &amp; laptop USB client.</p>
             </div>
             <span class="status status-live">Available now</span>
           </div>
 
           <div class="roadmap-item">
             <div>
-              <h3>More Linux Distributions</h3>
-              <p>Additional distros packaged for the same one-tap setup.</p>
+              <h3>More Desktop Environments</h3>
+              <p>Additional desktop choices beyond XFCE.</p>
             </div>
             <span class="status status-soon">Coming soon</span>
           </div>
 
           <div class="roadmap-item">
             <div>
-              <h3>Windows &amp; macOS Support</h3>
-              <p>Bringing PocketLinux&rsquo;s plug-and-play workflow to desktop hosts.</p>
+              <h3>More Linux Distributions</h3>
+              <p>Broader distro support with the same one-tap setup.</p>
             </div>
             <span class="status status-soon">Coming soon</span>
+          </div>
+
+          <div class="roadmap-item">
+            <div>
+              <h3>Windows &amp; macOS on Your Phone</h3>
+              <p>Expanding PocketLinux so your phone can carry and run Windows and macOS too.</p>
+            </div>
+            <span class="status status-soon">Future vision</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section-alt">
       <div class="container faq-wrap">
         <div class="section-head">
           <h2>Frequently asked questions</h2>
         </div>
         <div class="faq-list">
           <details open>
-            <summary>Do I need to configure anything manually?</summary>
-            <p>No. PocketLinux is designed around plug-and-play, one-tap setup—choose a distro and tap <strong>Set up Linux</strong>.</p>
+            <summary>Is this meant to be used on the tiny phone screen?</summary>
+            <p>No—the idea is to plug your phone into a monitor or laptop and work on a real display with a keyboard and mouse. The phone display is just a fallback, and the phone terminal is there for convenience.</p>
           </details>
           <details>
-            <summary>Does PocketLinux require root access?</summary>
-            <p>No. Everything runs in user space on stock Android devices without root.</p>
+            <summary>Do I need root access?</summary>
+            <p>No. PocketLinux runs in user space on 64-bit ARM Android 8+ phones without rooting or unlocking the bootloader.</p>
           </details>
           <details>
-            <summary>Which distros and platforms are supported?</summary>
-            <p>Ubuntu 24.04 and Debian 13 on Android are available now. More Linux distros, Windows, and macOS support are coming soon.</p>
-          </details>
-          <details>
-            <summary>Where can I download releases or contribute?</summary>
+            <summary>How does laptop mode work?</summary>
             <p>
-              Visit the
-              <a href="https://github.com/averagecommit/PocketLinux" target="_blank" rel="noopener noreferrer">
-                GitHub repository
-              </a>
-              for releases, source code, and issue tracking.
+              Enable USB debugging on your phone, install <code>adb</code>, plug in via USB, and run
+              <code>python3 client/pocketlinux_client.py</code>. Click <strong>Connect</strong> and the desktop opens right on your laptop.
             </p>
+          </details>
+          <details>
+            <summary>What are the current limits?</summary>
+            <p>Currently there is no GPU acceleration or sound, and direct monitor output is still experimental. Releases are published as pre-releases on GitHub while development moves fast.</p>
           </details>
         </div>
       </div>
@@ -303,15 +392,16 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">PocketLinux</span>
+      <span class="footer-brand">PocketLinux &middot; GPL-3.0</span>
       <div class="footer-links">
         <a href="https://github.com/averagecommit/PocketLinux" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/averagecommit/PocketLinux/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/averagecommit/PocketLinux/blob/master/client/pocketlinux_client.py" target="_blank" rel="noopener noreferrer">Laptop Client</a>
         <a href="https://github.com/averagecommit/PocketLinux/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

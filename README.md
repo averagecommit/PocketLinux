@@ -1,23 +1,40 @@
 <p align="center"><img src="docs/logo_withtext.png" width="360" alt="PocketLinux"></p>
+
 # PocketLinux
-Run an Ubuntu XFCE desktop on an Android phone. No root needed.
+
+**Your phone is your portable PC.**
+
+Modern phones are fast, and Linux is lightweight. PocketLinux lets you carry your entire desktop computer in your pocket: plug your Android phone into a **monitor** (with keyboard and mouse) or a **laptop**, work on a real screen, then unplug and keep everything on your phone.
+
+- The phone's built-in desktop display is only a **fallback** when no external screen is around.
+- The on-phone **terminal** is included purely for quick convenience.
+- No root required.
+
+**Website:** https://averagecommit.github.io/PocketLinux/
 
 ## Requirements
 - 64-bit ARM phone, Android 8+
-- 3 GB free space, internet for setup
+- 3 GB free space and internet for initial setup
 
-## Use
-1. Install the APK and tap **Set up Linux** (keep the app open).
-2. Tap **Launch Linux**.
+## Quick Start
+1. Install the APK from [Releases](https://github.com/averagecommit/PocketLinux/releases).
+2. Choose **Ubuntu 24.04** or **Debian 13** and tap **Set up Linux** (keep the app open).
+3. Tap **Launch Linux**, then connect to a monitor or laptop.
 
-## Laptop mode
+## Two Ways to Connect
+
+### Monitor mode (direct)
+Plug your phone into an external monitor (with keyboard and mouse) and start the desktop.
+*(Direct monitor output is currently experimental and depends on device video-out support.)*
+
+### Laptop mode (USB client)
 Enable USB debugging on your phone and install `adb` (Android Platform Tools).
 
 **GUI client (Windows, macOS, Linux):**
 ```bash
 python3 client/pocketlinux_client.py
 ```
-Click **Connect** in the window—it forwards port `6080` over USB and opens your Linux desktop in a clean browser window.
+Click **Connect**—it forwards port `6080` over USB and opens your phone's desktop in a clean window.
 
 <details>
 <summary>Full script (<code>client/pocketlinux_client.py</code>)</summary>
@@ -171,10 +188,16 @@ if __name__ == "__main__":
 **Script alternative:** install `adb` and TigerVNC, then run `./connect.sh <serial>`.
 The password appears in the app after launch.
 
+## Roadmap
+- **Now:** Ubuntu 24.04 & Debian 13 (XFCE desktop), rootless on Android
+- **Coming soon:** More desktop environments beyond XFCE
+- **Coming soon:** More Linux distributions
+- **Future vision:** Running Windows and macOS on your phone too
+
 ## Known limits
 - No GPU acceleration or sound
 - Monitor output is experimental
 - Android may stop the desktop (see "child process restrictions")
 
 ## License
-GPL-3.0. See THIRD_PARTY.md.
+GPL-3.0. See [THIRD_PARTY.md](THIRD_PARTY.md).
