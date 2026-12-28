@@ -11,7 +11,15 @@ Run an Ubuntu XFCE desktop on an Android phone. No root needed.
 2. Tap **Launch Linux**.
 
 ## Laptop mode
-Enable USB debugging, install adb and TigerVNC, run `./connect.sh <serial>`.
+Enable USB debugging on your phone and install `adb` (Android Platform Tools).
+
+**GUI client (Windows, macOS, Linux):**
+```bash
+python3 client/pocketlinux_client.py
+```
+Click **Connect** in the window—it forwards port `6080` over USB and opens your Linux desktop in a clean browser window.
+
+**Script alternative:** install `adb` and TigerVNC, then run `./connect.sh <serial>`.
 The password appears in the app after launch.
 
 ## Known limits
