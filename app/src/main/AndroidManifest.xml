@@ -18,6 +18,11 @@
         android:extractNativeLibs="true"
         android:theme="@style/Theme.PocketLinux">
         <activity
+            android:name=".TerminalActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
+        <activity
             android:name=".DesktopActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"

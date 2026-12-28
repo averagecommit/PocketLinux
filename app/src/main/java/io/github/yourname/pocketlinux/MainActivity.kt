@@ -30,17 +30,24 @@ class MainActivity : ComponentActivity() {
         val linux = Linux(applicationContext)
 
         setContent {
+            var theme by remember { mutableStateOf(loadTheme(this@MainActivity)) }
             var output by remember { mutableStateOf("") }
+            var stage by remember { mutableStateOf("") }
             var busy by remember { mutableStateOf(false) }
             var ready by remember { mutableStateOf(linux.isReady) }
-            var confirmDelete by remember { mutableStateOf(false) }
             val scope = rememberCoroutineScope()
-            val log: (String) -> Unit = { output = (output + it + "\n").takeLast(8000) }
             val service = Intent(this, DesktopService::class.java)
+            val stages = listOf("Finding", "Downloading", "Extracting", "Installing the",
+                "Setup complete", "Deleted", "Error", "No internet")
+            val log: (String) -> Unit = { line ->
+                output = (output + line + "\n").takeLast(8000)
+                if (stages.any { line.startsWith(it) }) stage = line
+            }
 
             fun work(block: () -> Unit, then: () -> Unit = {}) {
                 scope.launch {
                     busy = true
+                    stage = ""
                     val ok = withContext(Dispatchers.IO) {
                         try {
                             block()
@@ -59,61 +66,27 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            MaterialTheme {
+            AppTheme(theme) {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(Modifier.safeDrawingPadding().padding(16.dp)) {
-                        Text(
-                            output,
-                            fontFamily = FontFamily.Monospace,
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth()
-                                .verticalScroll(rememberScrollState(), reverseScrolling = true)
-                        )
-                        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-
-                        if (!ready) {
-                            Button(
-                                enabled = !busy,
-                                onClick = { work({ linux.setup(log) }) },
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text("Set up Linux") }
-                        } else {
-                            Button(
-                                enabled = !busy,
-                                onClick = {
-                                    DesktopService.log = log
-                                    startForegroundService(service)
-                                    work({ waitForDesktop() }) { openDesktop() }
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text("Launch Linux") }
-                        }
-
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { stopService(service) }) { Text("Stop") }
-                            TextButton(enabled = !busy, onClick = { work({ linux.setup(log) }) }) {
-                                Text("Repair")
-                            }
-                            TextButton(enabled = !busy, onClick = { confirmDelete = true }) {
-                                Text("Delete Linux")
-                            }
-                        }
-                    }
-
-                    if (confirmDelete) AlertDialog(
-                        onDismissRequest = { confirmDelete = false },
-                        title = { Text("Delete Linux?") },
-                        text = { Text("All files and apps inside Linux will be erased.") },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                confirmDelete = false
-                                stopService(service)
-                                work({ linux.delete(); log("Deleted.") })
-                            }) { Text("Delete") }
+                    HomeScreen(
+                        theme = theme,
+                        onTheme = { theme = it; saveTheme(this@MainActivity, it) },
+                        ready = ready,
+                        running = DesktopService.running,
+                        busy = busy,
+                        stage = stage,
+                        output = output,
+                        onSetup = { work({ linux.setup(log) }) },
+                        onLaunch = {
+                            DesktopService.log = log
+                            startForegroundService(service)
+                            work({ waitForDesktop() }) { openDesktop() }
                         },
-                        dismissButton = {
-                            TextButton(onClick = { confirmDelete = false }) { Text("Cancel") }
+                        onOpen = { openDesktop() },
+                        onStop = { stopService(service) },
+                        onDelete = {
+                            stopService(service)
+                            work({ linux.delete(); log("Deleted.") })
                         }
                     )
                 }

@@ -6,10 +6,16 @@ import android.content.pm.ServiceInfo
 import android.os.*
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
 
 class DesktopService : Service() {
-    companion object { var log: (String) -> Unit = {} }
-
+    companion object {
+        var log: (String) -> Unit = {}
+        var running by mutableStateOf(false)
+    }
     private val linux by lazy { Linux(applicationContext) }
     private var wakeLock: PowerManager.WakeLock? = null
 
@@ -43,11 +49,13 @@ class DesktopService : Service() {
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "pocketlinux:desktop")
                 .apply { acquire() }
         }
+        running = true
         linux.startDesktop { log(it) }
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
+        running = false
         linux.stopDesktop()
         wakeLock?.release()
         super.onDestroy()

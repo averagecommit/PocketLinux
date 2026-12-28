@@ -13,9 +13,21 @@ private const val BASE = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/
 
 class Linux(private val context: Context) {
     private val libDir = context.applicationInfo.nativeLibraryDir
-    private val rootfs = File(context.filesDir, "ubuntu")
-    private val baseDone = File(context.filesDir, "ubuntu.installed")
-    private val desktopDone = File(context.filesDir, "desktop.installed")
+    var distro: Distro
+        get() = Distro.entries[context.getSharedPreferences("desktop", Context.MODE_PRIVATE).getInt("distro", 0)]
+        set(value) {
+            context.getSharedPreferences("desktop", Context.MODE_PRIVATE)
+                .edit().putInt("distro", value.ordinal).commit()
+        }
+    private val rootfs get() = File(context.filesDir, distro.id)
+    private val baseDone get() = File(context.filesDir, "${distro.id}.installed")
+    private val desktopDone get() = File(context.filesDir,
+        if (distro == Distro.UBUNTU) "desktop.installed" else "${distro.id}.desktop")
+
+    fun stopTerminal() {
+        terminal?.destroy()
+        terminal = null
+    }
     private var desktop: Process? = null
 
     val isReady get() = baseDone.exists() && desktopDone.exists()
@@ -48,16 +60,16 @@ class Linux(private val context: Context) {
     private fun installBase(log: (String) -> Unit) {
         if (context.filesDir.usableSpace < 3_000_000_000L) error("Free at least 3 GB first.")
 
-        log("Finding the latest Ubuntu...")
-        val (hash, name) = open(BASE + "SHA256SUMS").inputStream.bufferedReader()
-            .readLines()
-            .filter { it.endsWith("base-arm64.tar.gz") }
-            .map { it.substringBefore(" ") to it.substringAfterLast(" ").removePrefix("*") }
-            .maxByOrNull { it.second } ?: error("No arm64 image found.")
+        log("Finding ${distro.label}...")
+        val (hash, url) = if (distro == Distro.DEBIAN) DEBIAN_HASH to DEBIAN_URL else
+            open(BASE + "SHA256SUMS").inputStream.bufferedReader().readLines()
+                .filter { it.endsWith("base-arm64.tar.gz") }
+                .map { it.substringBefore(" ") to BASE + it.substringAfterLast(" ").removePrefix("*") }
+                .maxByOrNull { it.second } ?: error("No arm64 image found.")
 
         val archive = File(context.cacheDir, "rootfs.tar.gz")
         val digest = MessageDigest.getInstance("SHA-256")
-        val connection = open(BASE + name)
+        val connection = open(url)
         val total = connection.contentLengthLong
         var done = 0L
         var shown = -10L
@@ -104,11 +116,17 @@ class Linux(private val context: Context) {
     private fun installDesktop(log: (String) -> Unit) {
         desktopDone.delete()
         log("Installing the desktop...")
+        val extra = if (distro == Distro.UBUNTU) "ttyd" else "xfonts-base ca-certificates"
         val code = run(
             "dpkg --configure -a && apt-get update && " +
                     "apt-get install -y --no-install-recommends xfce4 xfce4-terminal " +
-                    "tigervnc-standalone-server tigervnc-tools dbus-x11 novnc websockify", log
+                    "tigervnc-standalone-server tigervnc-tools dbus-x11 novnc websockify $extra", log
         )
+        if (code == 0 && distro == Distro.DEBIAN) {
+            val ttyd = File(rootfs, "usr/local/bin/ttyd")
+            open(TTYD_URL).inputStream.use { input -> ttyd.outputStream().use { input.copyTo(it) } }
+            ttyd.setExecutable(true)
+        }
         if (code != 0) error("Desktop install failed (exit $code). Check internet and retry.")
         desktopDone.createNewFile()
         log("Setup complete.")
@@ -164,5 +182,16 @@ class Linux(private val context: Context) {
         // system tools don't follow symlinks out of the folder
         ProcessBuilder("/system/bin/chmod", "-R", "u+rwX", rootfs.path).start().waitFor()
         ProcessBuilder("/system/bin/rm", "-rf", rootfs.path).start().waitFor()
+    }
+    companion object { private var terminal: Process? = null }
+
+    fun startTerminal() {
+        if (terminal?.isAlive == true) return
+        val p = shell(
+            "exec ttyd -W -i lo -p 7681 -c pocket:$password " +
+                    "-t disableLeaveAlert=true bash -l > /tmp/ttyd.log 2>&1"
+        )
+        terminal = p
+        Thread { p.inputStream.bufferedReader().forEachLine { } }.start()
     }
 }
