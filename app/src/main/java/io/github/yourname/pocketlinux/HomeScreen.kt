@@ -39,8 +39,13 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("PocketLinux", style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.weight(1f))
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(R.drawable.textimage_nobg),
+                contentDescription = "PocketLinux",
+                alignment = Alignment.CenterStart,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
+                modifier = Modifier.weight(1f).height(48.dp)
+            )
             ThemeButton(theme, onTheme)
             Box {
                 IconButton(onClick = { menu = true }) { Text("⋮", fontSize = 24.sp) }
