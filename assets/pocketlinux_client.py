@@ -2,12 +2,16 @@
 import os
 import platform
 import shutil
+import stat
 import subprocess
+import sys
+import tempfile
 import threading
 import time
 import tkinter as tk
 import urllib.request
 import webbrowser
+import zipfile
 from pathlib import Path
 
 PACKAGE = "io.github.averagecommit.pocketlinux"
@@ -15,12 +19,32 @@ PORT = 6080
 URL = f"http://127.0.0.1:{PORT}/vnc.html?autoconnect=1&reconnect=1&resize=remote"
 SYSTEM = platform.system()
 
+PLATFORM_TOOLS_URLS = {
+    "Windows": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
+    "Darwin": "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip",
+    "Linux": "https://dl.google.com/android/repository/platform-tools-latest-linux.zip",
+}
+
+
+def adb_binary_name():
+    return "adb.exe" if SYSTEM == "Windows" else "adb"
+
+
+def cached_platform_tools_dir():
+    if SYSTEM == "Windows":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home())
+        return base / "PocketLinux" / "platform-tools"
+    return Path.home() / ".pocketlinux" / "platform-tools"
+
 
 def find_adb():
-    name = "adb.exe" if SYSTEM == "Windows" else "adb"
+    name = adb_binary_name()
     home = Path.home()
+    meipass = getattr(sys, "_MEIPASS", None)
     candidates = [
+        Path(meipass) / "platform-tools" / name if meipass else None,
         shutil.which("adb"),
+        cached_platform_tools_dir() / name,
         Path(os.environ.get("LOCALAPPDATA", "")) / "Android/Sdk/platform-tools" / name,
         home / "Library/Android/sdk/platform-tools" / name,
         home / "Android/Sdk/platform-tools" / name,
@@ -28,6 +52,47 @@ def find_adb():
         "/usr/local/bin/adb",
     ]
     return next((str(c) for c in candidates if c and Path(c).is_file()), None)
+
+
+def download_adb(status):
+    url = PLATFORM_TOOLS_URLS.get(SYSTEM)
+    if not url:
+        return None
+
+    dest_dir = cached_platform_tools_dir()
+    dest_parent = dest_dir.parent
+    dest_parent.mkdir(parents=True, exist_ok=True)
+    status("Downloading Android Platform Tools (adb)...")
+
+    tmp_zip = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tmp:
+            tmp_zip = Path(tmp.name)
+        with urllib.request.urlopen(url, timeout=60) as resp, open(tmp_zip, "wb") as out:
+            shutil.copyfileobj(resp, out)
+
+        status("Extracting adb...")
+        with zipfile.ZipFile(tmp_zip) as zf:
+            zf.extractall(dest_parent)
+
+        adb_path = dest_dir / adb_binary_name()
+        if adb_path.is_file() and SYSTEM != "Windows":
+            adb_path.chmod(adb_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        return str(adb_path) if adb_path.is_file() else None
+    finally:
+        if tmp_zip and tmp_zip.exists():
+            tmp_zip.unlink(missing_ok=True)
+
+
+def ensure_adb(status):
+    path = find_adb()
+    if path:
+        return path
+    try:
+        return download_adb(status)
+    except Exception as error:
+        status(f"Could not download adb: {error}")
+        return None
 
 
 def adb(path, *args):
@@ -71,7 +136,7 @@ def open_window():
 
 
 def connect(status):
-    path = find_adb()
+    path = ensure_adb(status)
     if not path:
         return status("adb not found. Install Android Platform Tools.")
 
